@@ -156,7 +156,11 @@ def cmd_lookup(args):
 
 
 def cmd_table(args):
-    image = _load_image(args.image)
+    try:
+        image = _load_image(args.image)
+    except (OSError, pe.PEError) as e:
+        sys.stderr.write("読み込み失敗: %s\n" % e)
+        return 2
     _warn_machine(image)
     entries = pdata.load_entries(image)
     rows = []
@@ -187,7 +191,11 @@ def cmd_table(args):
 
 
 def cmd_handlers(args):
-    image = _load_image(args.image)
+    try:
+        image = _load_image(args.image)
+    except (OSError, pe.PEError) as e:
+        sys.stderr.write("読み込み失敗: %s\n" % e)
+        return 2
     _warn_machine(image)
     rows = []
     for entry in pdata.load_entries(image):
